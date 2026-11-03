@@ -1,7 +1,7 @@
 # Néstor O. Vásquez C.
 
 **Data Scientist for Physical Systems · Embedded Control & Estimation**
-I turn sensor and control-loop data into decisions — and I can fix the data at its source.
+I turn sensor and control-loop data into decisions and I can fix the data at its source.
 
 MSc (c) Data Analytics · Electronic Engineer · Bogotá, Colombia · Jitter Ingeniería SAS
 
@@ -13,7 +13,7 @@ MSc (c) Data Analytics · Electronic Engineer · Bogotá, Colombia · Jitter Ing
 
 ## What I do
 
-The most valuable industrial data comes from sensors, drives and control loops — and it is
+The most valuable industrial data comes from sensors, drives and control loops and it is
 rarely clean. Drift, noise, irregular sampling and controllers that mask faults break models
 long before the modeling starts. Most data scientists cannot see those problems; most
 electronic engineers do not model them. I work on both sides.
@@ -21,7 +21,7 @@ electronic engineers do not model them. I work on both sides.
 | Layer | What I bring |
 |---|---|
 | **Data analytics** | Forecasting, anomaly and fault detection, uncertainty quantification, out-of-sample validation, prescriptive analysis |
-| **Estimation** | Kalman observers and residual-based identification of slowly drifting physical parameters — winding resistance, back-EMF constant, sensor drift |
+| **Estimation** | Kalman observers and residual-based identification of slowly drifting physical parameters winding resistance, back-EMF constant, sensor drift |
 | **Data at the source** | Embedded firmware, real-time control and instrumentation on STM32 and AVR, so the data is right before it reaches a model |
 
 **Where this applies:** predictive maintenance and condition monitoring · industrial IoT ·
@@ -31,8 +31,8 @@ power quality and energy systems · validation of electronic products.
 
 **Learning-based control that keeps its guarantees after deployment.**
 Neural and data-driven controllers are usually certified in idealized arithmetic and
-continuous time. I study what remains of those guarantees on a real microcontroller —
-fixed-point arithmetic, finite execution time, sampling jitter — and validate on
+continuous time. I study what remains of those guarantees on a real microcontroller
+fixed-point arithmetic, finite execution time, sampling jitter and validate on
 physical hardware, not only in simulation.
 
 ---
