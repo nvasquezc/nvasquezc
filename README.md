@@ -1,96 +1,73 @@
-# Néstor O. Vásquez C.
+# Néstor Oswaldo Vásquez Castro
 
-**Data Scientist for Physical Systems · Embedded Control & Estimation**
-I turn sensor and control-loop data into decisions and I can fix the data at its source.
-
-MSc (c) Data Analytics · Electronic Engineer · Bogotá, Colombia · Jitter Ingeniería SAS
+**Electronic Engineer · MSc in Data Analytics**<br>
+Jitter Ingeniería SAS · Bogotá, Colombia
 
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--6483--790X-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-6483-790X)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-novc-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/novc)
 [![Email](https://img.shields.io/badge/email-nvasquezc%40ucentral.edu.co-555)](mailto:nvasquezc@ucentral.edu.co)
 
----
+**Electronic engineering.** Firmware for STM32, ESP32 and AVR, power electronics, PID control, Kalman
+estimation and KiCad design. Eight years in IP/MPLS networks for telecom operators.
 
-## What I do
+**Data analytics.** Machine learning, time series and geospatial analysis in Python, with validation by
+time, space and strata.
 
-The most valuable industrial data comes from sensors, drives and control loops and it is
-rarely clean. Drift, noise, irregular sampling and controllers that mask faults break models
-long before the modeling starts. Most data scientists cannot see those problems; most
-electronic engineers do not model them. I work on both sides.
+## Published projects
 
-| Layer | What I bring |
-|---|---|
-| **Data analytics** | Forecasting, anomaly and fault detection, uncertainty quantification, out-of-sample validation, prescriptive analysis |
-| **Estimation** | Kalman observers and residual-based identification of slowly drifting physical parameters winding resistance, back-EMF constant, sensor drift |
-| **Data at the source** | Embedded firmware, real-time control and instrumentation on STM32 and AVR, so the data is right before it reaches a model |
+### [Selective state-space models in fixed-point arithmetic](https://github.com/nvasquezc/ssm-fixedpoint-horizon)
 
-**Where this applies:** predictive maintenance and condition monitoring · industrial IoT ·
-power quality and energy systems · validation of electronic products.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25507692.svg)](https://doi.org/10.5281/zenodo.25507692)
 
-## Research direction
+State-error bounds for Mamba-type recurrences running on integer hardware, with a C99 kernel for
+Cortex-M4F that uses no multiplications in the recurrence. The bound for one layer is proved and
+checked over 10⁸ steps. The multilayer case is open.
 
-**Learning-based control that keeps its guarantees after deployment.**
-Neural and data-driven controllers are usually certified in idealized arithmetic and
-continuous time. I study what remains of those guarantees on a real microcontroller
-fixed-point arithmetic, finite execution time, sampling jitter and validate on
-physical hardware, not only in simulation.
+<a href="https://github.com/nvasquezc/ssm-fixedpoint-horizon"><img src="https://raw.githubusercontent.com/nvasquezc/ssm-fixedpoint-horizon/main/docs/figuras/01-teorema1-colas.png" width="100%" alt="State error of three rounding modes against the theoretical bound"></a>
 
----
+<sub>(a) Frequency of large state errors against the Theorem 1 bound. (b) Largest error up to horizon T. Stochastic rounding in orange, nearest in blue, truncation in green.</sub>
 
-## Selected work
+### [River routing inversion and gauge network design for Colombia](https://github.com/nvasquezc/inversion-ruteo-fluvial-co)
 
-### [dc-motor-fault-detection](https://github.com/nvasquezc/dc-motor-fault-detection) · *in progress*
-Fault dataset and detection methods for DC drives operating **inside a closed control loop**,
-with severity in physical units. Public datasets are usually recorded open-loop with
-categorical labels; in a real loop, the controller masks incipient faults and the signature
-moves into the control effort. This platform captures exactly that, on an STM32F407VG
-testbed built for the purpose.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23750301.svg)](https://doi.org/10.5281/zenodo.23750301)
 
-`Python · scikit-learn · Kalman filter · STM32 HAL · C · DMA telemetry · PyQt6`
+Differentiable Muskingum-Cunge routing in PyTorch, with resolution analysis to determine which river
+reaches the gauges can constrain. In 12 synthetic networks, D-optimal gauge placement gave lower error
+than gauging the largest rivers in 11. Inversion with real discharge data is the next phase.
 
-### [urban-environmental-station](https://github.com/nvasquezc/urban-environmental-station) · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22740968.svg)](https://doi.org/10.5281/zenodo.22740968)
-Can low-cost sensor drift be estimated from residuals against neighboring nodes and a
-reference station, without periodic physical recalibration? A station in continuous field
-operation in Bogotá since September 2026, with an analysis chain covering quality control,
-time-scale separation, out-of-sample forecasting and operational prescription.
+<a href="https://github.com/nvasquezc/inversion-ruteo-fluvial-co"><img src="https://raw.githubusercontent.com/nvasquezc/inversion-ruteo-fluvial-co/main/results/fase0/fase0_cuencas_anidadas.png" width="100%" alt="Map of Colombian basins with nested gauging stations"></a>
 
-`Python · QC pipelines · forecasting · embedded firmware · CI`
+<sub>(a) Colombian basins with at least three nested CAMELS-COL gauges: natural in blue, dam-regulated in orange, pilot basin outlined in black. (b) Nested gauges against basin area.</sub>
 
-### [pid-panel-led](https://github.com/nvasquezc/pid-panel-led)
-Industrial thermal controller for 120 VAC LED panels: PID regulation through phase-angle
-fan modulation, zero-cross self-calibration with 50/60 Hz auto-detection, eight fault
-conditions with operator acknowledgment, CSV telemetry with Python tuning tools, and a
-hardware thermal failsafe independent of the microcontroller.
+### [Persistent heat sources in NASA FIRMS fire detections](https://github.com/nvasquezc/FireWatch-Colombia)
 
-`C++ · AC phase control · EEPROM/CRC-16 · Python · open hardware`
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22565857.svg)](https://doi.org/10.5281/zenodo.22565857)
 
----
+Spatiotemporal analysis of VIIRS 375 m detections from 2022 to 2025, to separate persistent thermal
+sources from vegetation fires. The best descriptor reaches an AUC of 0.98 overall and 0.69 among cells
+with 26 to 60 detections, so much of the apparent separation reflects the number of detections per cell.
 
-## How I work
+<p align="center"><a href="https://github.com/nvasquezc/FireWatch-Colombia"><img src="https://raw.githubusercontent.com/nvasquezc/FireWatch-Colombia/main/docs/figures/fig3_mapa.png" width="68%" alt="Map of VIIRS thermal detections and reference heat sources in Colombia"></a></p>
 
-- **Physical units over labels.** A threshold that cannot be expressed in ohms, volts or degrees does not transfer to another site.
-- **Claims match evidence.** Every project separates what the instrument measures from what the data allows us to conclude, and documents its known limitations.
-- **Safety lives in hardware.** Firmware can fail; the last line of protection should not depend on it.
+<sub>Presumed vegetation fires (gray) and FIRMS reference heat sources (colored by months of activity), 500 m grid.</sub>
 
----
+### [Low-cost urban environmental station](https://github.com/nvasquezc/urban-environmental-station)
 
-## Stack
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22740967.svg)](https://doi.org/10.5281/zenodo.22740967)
 
-| Domain | Tools |
-|---|---|
-| ML & data | Python, PyTorch, scikit-learn, pandas, Plotly, uv |
-| MLOps | MLflow, Delta Lake, Databricks, GitHub Actions |
-| Estimation & control | Kalman filtering, PI/PID, system identification |
-| Embedded | C/C++, STM32CubeIDE, HAL, DMA, Arduino, PyQt6 |
-| Instrumentation | Oscilloscope, logic analyzer, serial telemetry, custom PCBs |
+Hardware, firmware and analysis for a temperature, humidity and pressure node operating in Bogotá since
+September 2026. Quality control, time-scale separation, trend testing with autocorrelation and 24-hour
+forecasting. 85 days analyzed, 96.5% completeness. The node has not been calibrated yet.
 
----
+<a href="https://github.com/nvasquezc/urban-environmental-station"><img src="https://raw.githubusercontent.com/nvasquezc/urban-environmental-station/main/docs/figuras/02-persistencia-intradiaria.png" width="100%" alt="Autocorrelation of intraday temperature residuals"></a>
 
-## Background
+<sub>Autocorrelation of the temperature residual after removing regimes longer than 24 h. The decorrelation time is 140 min.</sub>
 
-- **MSc (c) Data Analytics**, Universidad Central de Colombia
-- **BSc Electronic Engineering**
-- **8 years in IP/MPLS network engineering** for telecom operators — carrier-grade production systems
-- **Engineering lead on client projects** at Jitter Ingeniería SAS
+## Other work
 
-**Open to:** industrial data science roles in predictive maintenance, condition monitoring and IIoT · research collaborations and doctoral positions in learning-based and embedded control.
+- [pid-panel-led](https://github.com/nvasquezc/pid-panel-led): PID thermal controller for 120 VAC LED panels, with phase-angle fan control and a hardware failsafe.
+- [dc-motor-fault-detection](https://github.com/nvasquezc/dc-motor-fault-detection): test bench for faults in DC drives under closed-loop control. Data collection in progress.
+
+## Contact
+
+Available for doctoral positions and research collaborations: nvasquezc@ucentral.edu.co
