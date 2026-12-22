@@ -37,11 +37,42 @@ physical hardware, not only in simulation.
 
 [![State error of a selective state-space model in fixed point](https://raw.githubusercontent.com/nvasquezc/ssm-fixedpoint-horizon/main/docs/figuras/01-teorema1-colas.png)](https://github.com/nvasquezc/ssm-fixedpoint-horizon)
 
-<sub>State error of a selective state-space model (Mamba type) in fixed point, simulated over 10⁸ steps: stochastic rounding (orange) stays below the theoretical bound (dashed). [ssm-fixedpoint-horizon](https://github.com/nvasquezc/ssm-fixedpoint-horizon) · [10.5281/zenodo.25507692](https://doi.org/10.5281/zenodo.25507692)</sub>
+<sub>State error of a selective state-space model (Mamba type) in fixed point, simulated over 10⁸ steps: stochastic rounding (orange) stays below the theoretical bound (dashed).</sub>
 
 ---
 
 ## Selected work
+
+### [ssm-fixedpoint-horizon](https://github.com/nvasquezc/ssm-fixedpoint-horizon) · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25507692.svg)](https://doi.org/10.5281/zenodo.25507692)
+Selective state-space models (Mamba type) in fixed-point arithmetic for continuous inference
+on microcontrollers. The state-error bound for one layer is proved and checked over 10⁸ steps,
+with a C99 kernel that uses no multiplications in the recurrence. The multilayer case is open,
+and on-board measurements are pending.
+
+`Python · Numba · C99 · Cortex-M4F · CI`
+
+### [inversion-ruteo-fluvial-co](https://github.com/nvasquezc/inversion-ruteo-fluvial-co) · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23750301.svg)](https://doi.org/10.5281/zenodo.23750301)
+Which parameters can a sensor network resolve, and where should the next sensor go? A
+differentiable, mass-conserving river routing model with resolution analysis and D-optimal
+design, which gave lower error than gauging the largest rivers in 11 of 12 synthetic networks.
+Inversion with real discharge data is the next phase.
+
+`Python · PyTorch · inverse problems · optimal experimental design · CI`
+
+### [FireWatch-Colombia](https://github.com/nvasquezc/FireWatch-Colombia) · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22565857.svg)](https://doi.org/10.5281/zenodo.22565857)
+Can persistent heat sources be told apart from vegetation fires using only their
+spatiotemporal signature? An audit of NASA FIRMS VIIRS detections, 2022 to 2025. The best
+descriptor reaches an AUC of 0.98 overall and 0.69 among cells with 26 to 60 detections.
+
+`Python · geospatial analysis · bronze/silver/gold layers · stratified validation`
+
+### [urban-environmental-station](https://github.com/nvasquezc/urban-environmental-station) · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22740967.svg)](https://doi.org/10.5281/zenodo.22740967)
+Can low-cost sensor drift be estimated from residuals against neighboring nodes and a
+reference station, without periodic physical recalibration? A station in continuous field
+operation in Bogotá since September 2026, with an analysis chain covering quality control,
+time-scale separation, out-of-sample forecasting and operational prescription.
+
+`Python · QC pipelines · forecasting · embedded firmware · CI`
 
 ### [dc-motor-fault-detection](https://github.com/nvasquezc/dc-motor-fault-detection) · *in progress*
 Fault dataset and detection methods for DC drives operating **inside a closed control loop**,
@@ -51,14 +82,6 @@ moves into the control effort. This platform captures exactly that, on an STM32F
 testbed built for the purpose.
 
 `Python · scikit-learn · Kalman filter · STM32 HAL · C · DMA telemetry · PyQt6`
-
-### [urban-environmental-station](https://github.com/nvasquezc/urban-environmental-station) · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22740968.svg)](https://doi.org/10.5281/zenodo.22740968)
-Can low-cost sensor drift be estimated from residuals against neighboring nodes and a
-reference station, without periodic physical recalibration? A station in continuous field
-operation in Bogotá since September 2026, with an analysis chain covering quality control,
-time-scale separation, out-of-sample forecasting and operational prescription.
-
-`Python · QC pipelines · forecasting · embedded firmware · CI`
 
 ### [pid-panel-led](https://github.com/nvasquezc/pid-panel-led)
 Industrial thermal controller for 120 VAC LED panels: PID regulation through phase-angle
