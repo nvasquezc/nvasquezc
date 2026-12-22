@@ -87,8 +87,3 @@ quantization, efficient sequence models or embedded control, I would like to hea
 [2] Vásquez Castro, N. O. (2026). [inversion-ruteo-fluvial-co](https://github.com/nvasquezc/inversion-ruteo-fluvial-co). Zenodo. [10.5281/zenodo.23750301](https://doi.org/10.5281/zenodo.23750301)<br>
 [3] Vásquez Castro, N. O. (2026). [FireWatch Colombia](https://github.com/nvasquezc/FireWatch-Colombia). Zenodo. [10.5281/zenodo.22565857](https://doi.org/10.5281/zenodo.22565857)<br>
 [4] Vásquez Castro, N. O. (2026). [Urban Environmental Station](https://github.com/nvasquezc/urban-environmental-station). Zenodo. [10.5281/zenodo.22740967](https://doi.org/10.5281/zenodo.22740967)
-
-
-## Contact
-
-Available for doctoral positions and research collaborations: nvasquezc@ucentral.edu.co
