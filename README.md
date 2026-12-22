@@ -35,10 +35,6 @@ continuous time. I study what remains of those guarantees on a real microcontrol
 fixed-point arithmetic, finite execution time, sampling jitter and validate on
 physical hardware, not only in simulation.
 
-[![State error of a selective state-space model in fixed point](https://raw.githubusercontent.com/nvasquezc/ssm-fixedpoint-horizon/main/docs/figuras/01-teorema1-colas.png)](https://github.com/nvasquezc/ssm-fixedpoint-horizon)
-
-<sub>State error of a selective state-space model (Mamba type) in fixed point, simulated over 10⁸ steps: stochastic rounding (orange) stays below the theoretical bound (dashed).</sub>
-
 ---
 
 ## Selected work
@@ -56,6 +52,10 @@ Which parameters can a sensor network resolve, and where should the next sensor 
 differentiable, mass-conserving river routing model with resolution analysis and D-optimal
 design, which gave lower error than gauging the largest rivers in 11 of 12 synthetic networks.
 Inversion with real discharge data is the next phase.
+
+[![Parameter resolution and D-optimal sensor placement](https://raw.githubusercontent.com/nvasquezc/inversion-ruteo-fluvial-co/main/results/e01_sintesis.png)](https://github.com/nvasquezc/inversion-ruteo-fluvial-co)
+
+<sub>(a) Parameter resolution against drainage area, 720 reaches in 12 synthetic networks. (b) Error difference between D-optimal placement and gauging the largest rivers, network by network.</sub>
 
 `Python · PyTorch · inverse problems · optimal experimental design · CI`
 
