@@ -1,72 +1,100 @@
-# Néstor Oswaldo Vásquez Castro
+# Néstor O. Vásquez C.
 
-**Electronic Engineer, MSc in Data Analytics.** Bogotá, Colombia
-<br><sub>[ORCID](https://orcid.org/0009-0003-6483-790X) &nbsp; [LinkedIn](https://www.linkedin.com/in/novc) &nbsp; [nvasquezc@ucentral.edu.co](mailto:nvasquezc@ucentral.edu.co)</sub>
+**Data Scientist for Physical Systems · Embedded Control & Estimation**
+I turn sensor and control-loop data into decisions and I can fix the data at its source.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/ssm-dark.png"><img align="right" width="400" hspace="24" src="assets/ssm-light.png" alt="Largest state error up to step T for three rounding modes, against the bound"></picture>
+MSc Data Analytics · Electronic Engineer · Bogotá, Colombia · Jitter Ingeniería SAS
 
-I study what happens to a sequence model when it leaves the workstation and has to run on a
-microcontroller, in integer arithmetic, listening to a sensor that never stops.
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0003--6483--790X-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-6483-790X)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-novc-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/novc)
+[![Email](https://img.shields.io/badge/email-nvasquezc%40ucentral.edu.co-555)](mailto:nvasquezc@ucentral.edu.co)
 
-The figure is one layer of a Mamba-type model over 10⁸ steps. With the usual rounding, in blue, everything
-looks fine until step 150,000, and then the state is trapped. With stochastic rounding, in orange, it stays
-under a bound that I can prove. The dashed line is that bound.
+---
 
-With two layers I cannot prove it yet. The noise of the first changes the decisions of the second, and the
-two remedies I have tried did not help. That is the problem I want to take to a doctorate.
+## What I do
 
-[Code and proofs](https://github.com/nvasquezc/ssm-fixedpoint-horizon) &nbsp; [10.5281/zenodo.25507692](https://doi.org/10.5281/zenodo.25507692)
+The most valuable industrial data comes from sensors, drives and control loops and it is
+rarely clean. Drift, noise, irregular sampling and controllers that mask faults break models
+long before the modeling starts. Most data scientists cannot see those problems; most
+electronic engineers do not model them. I work on both sides.
 
-<br clear="all">
+| Layer | What I bring |
+|---|---|
+| **Data analytics** | Forecasting, anomaly and fault detection, uncertainty quantification, out-of-sample validation, prescriptive analysis |
+| **Estimation** | Kalman observers and residual-based identification of slowly drifting physical parameters winding resistance, back-EMF constant, sensor drift |
+| **Data at the source** | Embedded firmware, real-time control and instrumentation on STM32 and AVR, so the data is right before it reaches a model |
 
-$$h_t = h_{t-1} - \mathcal{R}\left(2^{-k_t} h_{t-1}\right) + \mathcal{R}\left(2^{-k_t} x_t\right) \qquad\qquad P\left(|e_t| \ge \lambda\sqrt{2^{k_{\max}}}\right) \le 2\exp\left(-2\lambda^2\left(1-2^{-k_{\max}-1}\right)\right)$$
+**Where this applies:** predictive maintenance and condition monitoring · industrial IoT ·
+power quality and energy systems · validation of electronic products.
 
-<br>
+## Research direction
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/sensors-dark.png"><img align="left" width="360" hspace="24" src="assets/sensors-light.png" alt="Error difference between D-optimal placement and gauging the largest rivers in twelve networks"></picture>
+**Learning-based control that keeps its guarantees after deployment.**
+Neural and data-driven controllers are usually certified in idealized arithmetic and
+continuous time. I study what remains of those guarantees on a real microcontroller
+fixed-point arithmetic, finite execution time, sampling jitter and validate on
+physical hardware, not only in simulation.
 
-### Where to put the next sensor
+[![State error of a selective state-space model in fixed point](https://raw.githubusercontent.com/nvasquezc/ssm-fixedpoint-horizon/main/docs/figuras/01-teorema1-colas.png)](https://github.com/nvasquezc/ssm-fixedpoint-horizon)
 
-I wrote a river routing model in PyTorch that conserves mass by construction, and used its Jacobian to ask
-what the existing sensors can resolve. Choosing new sites by information gave lower error than choosing the
-largest rivers in 11 of 12 synthetic networks.
+<sub>State error of a selective state-space model (Mamba type) in fixed point, simulated over 10⁸ steps: stochastic rounding (orange) stays below the theoretical bound (dashed). [ssm-fixedpoint-horizon](https://github.com/nvasquezc/ssm-fixedpoint-horizon) · [10.5281/zenodo.25507692](https://doi.org/10.5281/zenodo.25507692)</sub>
 
-[Code](https://github.com/nvasquezc/inversion-ruteo-fluvial-co) &nbsp; [10.5281/zenodo.23750301](https://doi.org/10.5281/zenodo.23750301)
+---
 
-<br clear="all">
+## Selected work
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/auc-dark.png"><img align="right" width="400" hspace="24" src="assets/auc-light.png" alt="AUC of eight descriptors by number of detections per cell"></picture>
+### [dc-motor-fault-detection](https://github.com/nvasquezc/dc-motor-fault-detection) · *in progress*
+Fault dataset and detection methods for DC drives operating **inside a closed control loop**,
+with severity in physical units. Public datasets are usually recorded open-loop with
+categorical labels; in a real loop, the controller masks incipient faults and the signature
+moves into the control effort. This platform captures exactly that, on an STM32F407VG
+testbed built for the purpose.
 
-### Fire, or a heat source that never moves
+`Python · scikit-learn · Kalman filter · STM32 HAL · C · DMA telemetry · PyQt6`
 
-In four years of NASA fire detections, one descriptor separated persistent heat sources from vegetation fires
-with an AUC of 0.98. Among cells with 26 to 60 detections it drops to 0.69. Much of the difference was simply how
-many times each cell had been seen.
+### [urban-environmental-station](https://github.com/nvasquezc/urban-environmental-station) · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22740968.svg)](https://doi.org/10.5281/zenodo.22740968)
+Can low-cost sensor drift be estimated from residuals against neighboring nodes and a
+reference station, without periodic physical recalibration? A station in continuous field
+operation in Bogotá since September 2026, with an analysis chain covering quality control,
+time-scale separation, out-of-sample forecasting and operational prescription.
 
-[Code](https://github.com/nvasquezc/FireWatch-Colombia) &nbsp; [10.5281/zenodo.22565857](https://doi.org/10.5281/zenodo.22565857)
+`Python · QC pipelines · forecasting · embedded firmware · CI`
 
-<br clear="all">
+### [pid-panel-led](https://github.com/nvasquezc/pid-panel-led)
+Industrial thermal controller for 120 VAC LED panels: PID regulation through phase-angle
+fan modulation, zero-cross self-calibration with 50/60 Hz auto-detection, eight fault
+conditions with operator acknowledgment, CSV telemetry with Python tuning tools, and a
+hardware thermal failsafe independent of the microcontroller.
 
-### A node that has been measuring since September
+`C++ · AC phase control · EEPROM/CRC-16 · Python · open hardware`
 
-I built the node, wrote its firmware and analyze what it sends. In 85 days it stored 23,658 records.
-Because of autocorrelation they are worth about 119 independent ones, which is the number that matters when
-testing for sensor drift.
+---
 
-[Code](https://github.com/nvasquezc/urban-environmental-station) &nbsp; [10.5281/zenodo.22740967](https://doi.org/10.5281/zenodo.22740967)
+## How I work
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/node-dark.png"><img width="100%" src="assets/node-light.png" alt="Autocorrelation of the temperature residual, decorrelation time 140 minutes"></picture>
+- **Physical units over labels.** A threshold that cannot be expressed in ohms, volts or degrees does not transfer to another site.
+- **Claims match evidence.** Every project separates what the instrument measures from what the data allows us to conclude, and documents its known limitations.
+- **Safety lives in hardware.** Firmware can fail; the last line of protection should not depend on it.
 
-### On the bench
+---
 
-A [thermal controller](https://github.com/nvasquezc/pid-panel-led) for 120 VAC LED panels, with a failsafe that
-does not depend on the microcontroller. A [DC motor bench](https://github.com/nvasquezc/dc-motor-fault-detection)
-with an STM32F407, to find faults that the control loop hides, still collecting data. Before that, eight years
-in IP/MPLS networks for telecom operators.
+## Stack
 
-### Doctorate
+| Domain | Tools |
+|---|---|
+| ML & data | Python, PyTorch, scikit-learn, pandas, Plotly, uv |
+| MLOps | MLflow, Delta Lake, Databricks, GitHub Actions |
+| Estimation & control | Kalman filtering, PI/PID, system identification |
+| Embedded | C/C++, STM32CubeIDE, HAL, DMA, Arduino, PyQt6 |
+| Instrumentation | Oscilloscope, logic analyzer, serial telemetry, custom PCBs |
 
-I have already started the first year of work of my proposal: the theory for one layer, the code and the
-experiments. What follows is several layers, trained models, and measuring on real hardware what the guarantee
-costs in memory and energy. If you supervise work on quantization, efficient sequence models or embedded
-systems, [write to me](mailto:nvasquezc@ucentral.edu.co).
+---
+
+## Background
+
+- **MSc Data Analytics**, Universidad Central de Colombia
+- **BSc Electronic Engineering**
+- **8 years in IP/MPLS network engineering** for telecom operators — carrier-grade production systems
+- **Engineering lead on client projects** at Jitter Ingeniería SAS
+
+**Open to:** industrial data science roles in predictive maintenance, condition monitoring and IIoT · research collaborations and doctoral positions in learning-based and embedded control.
